@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import AnimatedSection from '../components/AnimatedSection'
 import CateringFaq from '../components/CateringFaq'
@@ -5,6 +6,14 @@ import CateringFaq from '../components/CateringFaq'
 
 
 export default function Catering() {
+  const [submitted, setSubmitted] = useState(false)
+
+  const handleSubmit = (e) => {
+    e.preventDefault()
+    setSubmitted(true)
+    setTimeout(() => setSubmitted(false), 3000)
+  }
+
   return (
     <>
       {/* ===== CATERING HERO ===== */}
@@ -198,7 +207,7 @@ export default function Catering() {
           </AnimatedSection>
 
           <AnimatedSection animation="anim-fade-up">
-            <form className="max-w-3xl mx-auto space-y-5">
+            <form onSubmit={handleSubmit} className="max-w-3xl mx-auto space-y-5">
               {/* Row 1: Name + Email */}
               <div className="grid md:grid-cols-2 gap-5">
                 <input type="text" placeholder="Name" className="w-full px-5 py-3.5 rounded-full border-2 border-ink/15 bg-white text-ink placeholder:text-ink/30 focus:outline-none focus:border-tangerine font-body text-sm transition-colors" />
@@ -226,9 +235,13 @@ export default function Catering() {
 
               {/* Submit */}
               <div className="text-center pt-2">
-                <button type="submit" className="font-display font-bold text-sm bg-tangerine text-paper px-10 py-3.5 rounded-full hover:bg-ink transition-all duration-300 cursor-pointer">
-                  SUBMIT INQUIRY
-                </button>
+                {submitted ? (
+                  <p className="font-display font-bold text-pine text-lg">Thank you! We'll be in touch soon.</p>
+                ) : (
+                  <button type="submit" className="font-display font-bold text-sm bg-tangerine text-paper px-10 py-3.5 rounded-full hover:bg-ink transition-all duration-300 cursor-pointer">
+                    SUBMIT INQUIRY
+                  </button>
+                )}
               </div>
             </form>
           </AnimatedSection>

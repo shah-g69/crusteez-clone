@@ -72,13 +72,14 @@ export default function Menu() {
             </h2>
           </AnimatedSection>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
+          {/* 4 columns on desktop, 2 on tablet, 1 on mobile */}
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
             {donuts.map((item, i) => (
-              <AnimatedSection key={item.name} animation="anim-fade-up" style={{ transitionDelay: `${i * 0.08}s` }}>
-                <div className="group">
-                  {/* Floating donut image */}
-                  <div className="flex justify-center mb-4">
-                    <div className="w-[160px] h-[160px] md:w-[200px] md:h-[200px] group-hover:scale-110 group-hover:-translate-y-2 transition-all duration-500 drop-shadow-xl">
+              <AnimatedSection key={item.name} animation="anim-fade-up" style={{ transitionDelay: `${i * 0.06}s` }}>
+                <div className="group relative">
+                  {/* Donut image - floats above card, overlaps top edge */}
+                  <div className="relative z-10 flex justify-center -mb-8">
+                    <div className="w-[120px] h-[120px] sm:w-[140px] sm:h-[140px] md:w-[160px] md:h-[160px] group-hover:scale-110 group-hover:-translate-y-2 transition-all duration-500 drop-shadow-xl">
                       <img
                         src={item.img}
                         alt={item.name}
@@ -87,20 +88,14 @@ export default function Menu() {
                     </div>
                   </div>
 
-                  {/* White card */}
-                  <div className="bg-white rounded-2xl shadow-md py-5 px-4 text-center hover:shadow-xl transition-shadow duration-300">
-                    <h3 className="font-display font-extrabold text-tangerine text-base md:text-lg uppercase leading-tight">
+                  {/* White card with name and price */}
+                  <div className="bg-white rounded-2xl shadow-md pt-14 pb-5 px-4 text-center hover:shadow-xl transition-shadow duration-300">
+                    <h3 className="font-display font-extrabold text-tangerine text-sm md:text-base uppercase leading-tight">
                       {item.name}
                     </h3>
-                    <p className="font-mono font-bold text-ink text-base mt-1.5">
+                    <p className="font-mono font-bold text-ink text-sm mt-1">
                       {item.price}
                     </p>
-                    <button
-                      onClick={() => addToCart(item)}
-                      className="mt-3 font-display font-bold text-xs bg-ink text-paper px-5 py-2 rounded-full hover:bg-tangerine transition-all duration-300 cursor-pointer"
-                    >
-                      ADD TO CART
-                    </button>
                   </div>
                 </div>
               </AnimatedSection>

@@ -88,7 +88,9 @@ export default function ReviewCarousel() {
         <div className="animate-review-fade">
           <p className="font-display font-bold text-paper text-lg">{review.name}</p>
           <a
-            href="#"
+            href="https://www.google.com/search?q=Crusteez+Islamabad+reviews"
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-block mt-2 font-display text-sm text-tangerine hover:text-gold transition-colors no-underline"
           >
             Read Google Review

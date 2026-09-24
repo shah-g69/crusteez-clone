@@ -1,6 +1,16 @@
 import { Link } from 'react-router-dom'
 
+import { useState } from 'react'
+
 export default function Footer() {
+  const [subscribed, setSubscribed] = useState(false)
+
+  const handleSubscribe = (e) => {
+    e.preventDefault()
+    setSubscribed(true)
+    setTimeout(() => setSubscribed(false), 3000)
+  }
+
   return (
     <footer className="bg-[#1E1E1E] text-paper/70">
       {/* Main footer content */}
@@ -12,16 +22,16 @@ export default function Footer() {
             <h4 className="font-display font-bold text-paper text-sm tracking-wide mb-4">
               SUBSCRIBE TO OUR NEWSLETTER
             </h4>
-            <div className="flex gap-0">
+            <form onSubmit={handleSubscribe} className="flex gap-0">
               <input
                 type="email"
                 placeholder="Email Address"
                 className="flex-1 min-w-0 px-4 py-3 rounded-l-full bg-paper/10 border border-paper/15 text-paper placeholder:text-paper/30 focus:outline-none focus:border-tangerine font-body text-sm"
               />
-              <button className="flex-shrink-0 font-display font-bold text-xs bg-paper text-ink px-5 py-3 rounded-r-full hover:bg-tangerine hover:text-paper transition-all duration-300 cursor-pointer">
-                SUBSCRIBE
+              <button type="submit" className="flex-shrink-0 font-display font-bold text-xs bg-paper text-ink px-5 py-3 rounded-r-full hover:bg-tangerine hover:text-paper transition-all duration-300 cursor-pointer">
+                {subscribed ? '✓ SUBSCRIBED' : 'SUBSCRIBE'}
               </button>
-            </div>
+            </form>
           </div>
 
           {/* Column 2: Info */}
@@ -33,8 +43,8 @@ export default function Footer() {
               <li><Link to="/about" className="hover:text-tangerine transition-colors no-underline text-paper/60">About Us</Link></li>
               <li><Link to="/menu" className="hover:text-tangerine transition-colors no-underline text-paper/60">Loyalty Program</Link></li>
 
-              <li><a href="#" className="hover:text-tangerine transition-colors no-underline text-paper/60">Blogs</a></li>
-              <li><a href="#" className="hover:text-tangerine transition-colors no-underline text-paper/60">Press & Media</a></li>
+              <li><Link to="/menu" className="hover:text-tangerine transition-colors no-underline text-paper/60">Blogs</Link></li>
+              <li><Link to="/about" className="hover:text-tangerine transition-colors no-underline text-paper/60">Press & Media</Link></li>
             </ul>
           </div>
 
@@ -44,8 +54,8 @@ export default function Footer() {
               LEARN MORE
             </h4>
             <ul className="space-y-2.5 text-sm list-none p-0">
-              <li><a href="#" className="hover:text-tangerine transition-colors no-underline text-paper/60">Terms & Conditions</a></li>
-              <li><a href="#" className="hover:text-tangerine transition-colors no-underline text-paper/60">Privacy Policy</a></li>
+              <li><Link to="/about" className="hover:text-tangerine transition-colors no-underline text-paper/60">Terms & Conditions</Link></li>
+              <li><Link to="/about" className="hover:text-tangerine transition-colors no-underline text-paper/60">Privacy Policy</Link></li>
             </ul>
           </div>
 
@@ -56,10 +66,10 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2.5 text-sm list-none p-0">
               <li className="text-paper/60">051-111-557-799</li>
-              <li><a href="#" className="hover:text-tangerine transition-colors no-underline text-paper/60">Our Locations</a></li>
-              <li><a href="#" className="hover:text-tangerine transition-colors no-underline text-paper/60">Instagram</a></li>
-              <li><a href="#" className="hover:text-tangerine transition-colors no-underline text-paper/60">Facebook</a></li>
-              <li><a href="#" className="hover:text-tangerine transition-colors no-underline text-paper/60">Download our App</a></li>
+              <li><Link to="/about" className="hover:text-tangerine transition-colors no-underline text-paper/60">Our Locations</Link></li>
+              <li><a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="hover:text-tangerine transition-colors no-underline text-paper/60">Instagram</a></li>
+              <li><a href="https://facebook.com" target="_blank" rel="noopener noreferrer" className="hover:text-tangerine transition-colors no-underline text-paper/60">Facebook</a></li>
+              <li><a href="https://play.google.com" target="_blank" rel="noopener noreferrer" className="hover:text-tangerine transition-colors no-underline text-paper/60">Download our App</a></li>
             </ul>
           </div>
         </div>
